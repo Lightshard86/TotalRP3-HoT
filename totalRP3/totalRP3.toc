@@ -1,0 +1,13 @@
+﻿## Interface: 30300
+## Title: Total RP 3 (HoT)
+## Author: Telkostrasz & Ellypse
+## Version: 1.0.13
+## Notes: Main addon - Backported for WoW 3.3.5
+## URL: http://totalrp3.info
+## OptionalDeps: totalRP3_Debug
+## RequiredDeps: totalRP3_Data
+## DefaultState: Enabled
+## LoadOnDemand: 0
+## SavedVariables: TRP3_Profiles, TRP3_Characters, TRP3_Configuration, TRP3_Flyway, TRP3_Presets, TRP3_Companions
+# HoT: TRP3_Register is owned by totalRP3_Data.
+totalRP3.xml

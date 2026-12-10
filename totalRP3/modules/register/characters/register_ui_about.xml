@@ -1,0 +1,466 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.blizzard.com/wow/ui/">
+
+	<!--
+	Total RP 3
+	Copyright 2014 Sylvain Cossement (telkostrasz@telkostrasz.be)
+
+	Licensed under the Apache License, Version 2.0 (the "License");
+	you may not use this file except in compliance with the License.
+	You may obtain a copy of the License at
+
+		http://www.apache.org/licenses/LICENSE-2.0
+
+	Unless required by applicable law or agreed to in writing, software
+	distributed under the License is distributed on an "AS IS" BASIS,
+	WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+	See the License for the specific language governing permissions and
+	limitations under the License.
+-->
+
+	<!-- Toolbar -->
+	<Frame name="TRP3_TextToolbar" virtual="true">
+		<Size x="0" y="30" />
+		<Backdrop tile="true">
+			<EdgeSize>
+				<AbsValue val="8" />
+			</EdgeSize>
+			<TileSize>
+				<AbsValue val="415" />
+			</TileSize>
+			<BackgroundInsets>
+				<AbsInset left="3" right="3" top="3" bottom="3" />
+			</BackgroundInsets>
+		</Backdrop>
+		<Layers>
+			<Layer level="OVERLAY">
+				<FontString name="$parent_Title" inherits="GameFontNormal" justifyH="CENTER"
+					text="[formatting_tool]">
+					<Anchors>
+						<Anchor point="TOP" x="0" y="13" />
+					</Anchors>
+					<Color b="0.1" r="1.0" g="0.75" />
+				</FontString>
+			</Layer>
+		</Layers>
+		<Frames>
+			<Button name="$parent_H1" inherits="TRP3_CommonButton" text="H1">
+				<Size x="50" y="24" />
+				<Anchors>
+					<Anchor point="LEFT" x="0" y="0" />
+				</Anchors>
+			</Button>
+			<Button name="$parent_H2" inherits="TRP3_CommonButton" text="H2">
+				<Size x="50" y="24" />
+				<Anchors>
+					<Anchor point="LEFT" x="0" y="0" relativePoint="RIGHT" relativeTo="$parent_H1" />
+				</Anchors>
+			</Button>
+			<Button name="$parent_H3" inherits="TRP3_CommonButton" text="H3">
+				<Size x="50" y="24" />
+				<Anchors>
+					<Anchor point="LEFT" x="0" y="0" relativePoint="RIGHT" relativeTo="$parent_H2" />
+				</Anchors>
+			</Button>
+			<Button name="$parent_P" inherits="TRP3_CommonButton" text="P">
+				<Size x="50" y="24" />
+				<Anchors>
+					<Anchor point="LEFT" x="0" y="0" relativePoint="RIGHT" relativeTo="$parent_H3" />
+				</Anchors>
+			</Button>
+			<Button name="$parent_Image" inherits="TRP3_CommonButton" text="[Image]">
+				<Size x="70" y="24" />
+				<Anchors>
+					<Anchor point="LEFT" x="0" y="0" relativePoint="RIGHT" relativeTo="$parent_P" />
+				</Anchors>
+			</Button>
+			<Button name="$parent_Icon" inherits="TRP3_CommonButton" text="[Icon]">
+				<Size x="70" y="24" />
+				<Anchors>
+					<Anchor point="LEFT" x="0" y="0" relativePoint="RIGHT"
+						relativeTo="$parent_Image" />
+				</Anchors>
+			</Button>
+			<Button name="$parent_Color" inherits="TRP3_CommonButton" text="[Color]">
+				<Size x="70" y="24" />
+				<Anchors>
+					<Anchor point="LEFT" x="0" y="0" relativePoint="RIGHT" relativeTo="$parent_Icon" />
+				</Anchors>
+			</Button>
+			<Button name="$parent_Link" inherits="TRP3_CommonButton" text="[Link]">
+				<Size x="0" y="24" />
+				<Anchors>
+					<Anchor point="LEFT" x="0" y="0" relativePoint="RIGHT"
+						relativeTo="$parent_Color" />
+					<Anchor point="RIGHT" x="0" y="0" />
+				</Anchors>
+			</Button>
+		</Frames>
+	</Frame>
+
+	<!-- Template 2 header edit frame -->
+	<Frame name="TRP3_Template2_HeaderFrame" virtual="true">
+		<Size x="520" y="45" />
+		<Backdrop edgeFile="Interface\AddOns\totalRP3\Resources\UI\ui-frame-backdrop-edge"
+			bgFile="Interface\AddOns\totalRP3\Resources\UI\ui-frame-backdrop-fill" tile="true">
+			<EdgeSize>
+				<AbsValue val="8" />
+			</EdgeSize>
+			<TileSize>
+				<AbsValue val="380" />
+			</TileSize>
+			<BackgroundInsets>
+				<AbsInset left="3" right="3" top="3" bottom="3" />
+			</BackgroundInsets>
+		</Backdrop>
+		<Frames>
+			<Button name="$parent_ColorButton" inherits="TRP3_ColorPickerButton">
+				<Anchors>
+					<Anchor point="LEFT" x="10" y="0" />
+				</Anchors>
+			</Button>
+			<EditBox name="$parent_Text" inherits="TRP3_HeaderEditBox">
+				<Size x="385" y="25" />
+				<Anchors>
+					<Anchor point="LEFT" relativePoint="RIGHT" relativeTo="$parent_ColorButton"
+						x="5" y="0" />
+				</Anchors>
+				<Scripts>
+					<OnLoad>
+						-- Center the text alignment
+						self:SetJustifyH("LEFT");
+					</OnLoad>
+				</Scripts>
+			</EditBox>
+
+			<Button name="$parent_DeleteButton" inherits="TRP3_CloseEditButton">
+				<Size x="25" y="25" />
+				<Anchors>
+					<Anchor point="RIGHT" x="-10" y="0" />
+				</Anchors>
+			</Button>
+
+			<Button name="$parent_DownButton" inherits="TRP3_InvisibleButton">
+				<Size x="15" y="15" />
+				<Anchors>
+					<Anchor point="RIGHT" relativePoint="LEFT" relativeTo="$parent_DeleteButton"
+						x="-5" y="0" />
+				</Anchors>
+				<NormalTexture file="Interface\Buttons\Arrow-Down-Up" />
+				<PushedTexture file="Interface\Buttons\Arrow-Down-Down" />
+				<HighlightTexture file="Interface\Buttons\Arrow-Down-Up" alphaMode="ADD" />
+			</Button>
+
+			<Button name="$parent_UpButton" inherits="TRP3_InvisibleButton">
+				<Size x="15" y="15" />
+				<Anchors>
+					<Anchor point="RIGHT" relativePoint="LEFT" relativeTo="$parent_DownButton"
+						x="-5" y="0" />
+				</Anchors>
+				<NormalTexture file="Interface\Buttons\Arrow-Up-Up" />
+				<PushedTexture file="Interface\Buttons\Arrow-Up-Down" />
+				<HighlightTexture file="Interface\Buttons\Arrow-Up-Up" alphaMode="ADD" />
+			</Button>
+
+		</Frames>
+	</Frame>
+
+	<!-- Template 2 section frame -->
+	<Frame name="TRP3_Template2_SectionFrame" virtual="true">
+		<Size x="520" y="140" />
+		<Backdrop edgeFile="Interface\AddOns\totalRP3\Resources\UI\ui-frame-backdrop-edge"
+			bgFile="Interface\AddOns\totalRP3\Resources\UI\ui-frame-backdrop-fill" tile="true">
+			<EdgeSize>
+				<AbsValue val="8" />
+			</EdgeSize>
+			<TileSize>
+				<AbsValue val="380" />
+			</TileSize>
+			<BackgroundInsets>
+				<AbsInset left="3" right="3" top="3" bottom="3" />
+			</BackgroundInsets>
+		</Backdrop>
+		<Frames>
+
+			<Button name="$parent_IconButton" inherits="TRP3_SimpleIconButton">
+				<Size x="24" y="24" />
+				<Anchors>
+					<Anchor point="TOPLEFT" x="10" y="-10" />
+				</Anchors>
+			</Button>
+
+			<Frame name="$parent_TextScroll" inherits="TRP3_TextArea">
+				<Size x="500" y="90" />
+				<Anchors>
+					<Anchor point="TOPLEFT" relativePoint="BOTTOMLEFT"
+						relativeTo="$parent_IconButton" x="0" y="-5" />
+					<!-- <Anchor point="TOP" x="0" y="-10"/> -->
+				</Anchors>
+			</Frame>
+
+			<Button name="$parent_DeleteButton" inherits="TRP3_CloseEditButton">
+				<Size x="25" y="25" />
+				<Anchors>
+					<Anchor point="TOPRIGHT" x="-10" y="-10" />
+				</Anchors>
+			</Button>
+
+			<Button name="$parent_DownButton" inherits="TRP3_InvisibleButton">
+				<Size x="15" y="15" />
+				<Anchors>
+					<Anchor point="RIGHT" relativePoint="LEFT" relativeTo="$parent_DeleteButton"
+						x="-5" y="0" />
+				</Anchors>
+				<NormalTexture file="Interface\Buttons\Arrow-Down-Up" />
+				<PushedTexture file="Interface\Buttons\Arrow-Down-Down" />
+				<HighlightTexture file="Interface\Buttons\Arrow-Down-Up" alphaMode="ADD" />
+			</Button>
+
+			<Button name="$parent_UpButton" inherits="TRP3_InvisibleButton">
+				<Size x="15" y="15" />
+				<Anchors>
+					<Anchor point="RIGHT" relativePoint="LEFT" relativeTo="$parent_DownButton"
+						x="-5" y="0" />
+				</Anchors>
+				<NormalTexture file="Interface\Buttons\Arrow-Up-Up" />
+				<PushedTexture file="Interface\Buttons\Arrow-Up-Down" />
+				<HighlightTexture file="Interface\Buttons\Arrow-Up-Up" alphaMode="ADD" />
+			</Button>
+		</Frames>
+	</Frame>
+
+	<!-- Register characteristics panel -->
+	<Frame name="TRP3_RegisterAboutTemplate" virtual="true">
+		<Backdrop edgeFile="Interface\AddOns\totalRP3\Resources\UI\ui-frame-backdrop-edge"
+			tile="true" clipChildren="true">
+			<EdgeSize>
+				<AbsValue val="8" />
+			</EdgeSize>
+			<TileSize>
+				<AbsValue val="380" />
+			</TileSize>
+			<BackgroundInsets>
+				<AbsInset left="3" right="3" top="3" bottom="3" />
+			</BackgroundInsets>
+		</Backdrop>
+		<!-- <Layers>
+			<Layer level="BACKGROUND">
+			</Layer>
+		</Layers> -->
+		<Frames>
+
+			<Frame name="TRP3_RegisterAbout_AboutPanel_Edit">
+				<Anchors>
+					<Anchor point="TOPLEFT" x="15" y="-10" />
+					<Anchor point="BOTTOMRIGHT" x="-15" y="10" />
+				</Anchors>
+
+				<Frames>
+					<Button name="TRP3_RegisterAbout_Edit_CancelButton"
+						inherits="TRP3_CloseEditButton">
+						<Anchors>
+							<Anchor point="TOPRIGHT" x="4" y="40" />
+						</Anchors>
+					</Button>
+
+					<Button name="TRP3_RegisterAbout_Edit_SaveButton" inherits="TRP3_SaveButton">
+						<Anchors>
+							<Anchor point="RIGHT" relativePoint="LEFT" x="-6"
+								relativeTo="TRP3_RegisterAbout_Edit_CancelButton" />
+						</Anchors>
+					</Button>
+
+					<Button name="TRP3_RegisterAbout_Edit_Music_Action" inherits="TRP3_MusicButton">
+						<Anchors>
+							<Anchor point="RIGHT" relativePoint="LEFT" x="-6"
+								relativeTo="TRP3_RegisterAbout_Edit_SaveButton" />
+						</Anchors>
+					</Button>
+
+					<Frame name="TRP3_RegisterAbout_Edit_TemplateField"
+						inherits="UIDropDownMenuTemplate" enableMouse="true">
+						<Anchors>
+							<Anchor point="BOTTOMRIGHT" x="-116" y="0" />
+						</Anchors>
+					</Frame>
+
+					<Frame name="TRP3_RegisterAbout_Edit_BckField" inherits="UIDropDownMenuTemplate"
+						enableMouse="true">
+						<Anchors>
+							<Anchor point="RIGHT" relativePoint="LEFT" x="-106" y="0"
+								relativeTo="TRP3_RegisterAbout_Edit_TemplateField" />
+						</Anchors>
+					</Frame>
+
+					<Frame name="TRP3_RegisterAbout_Edit_Template1">
+						<Anchors>
+							<Anchor point="TOP" x="0" y="-10" />
+							<Anchor point="BOTTOM" x="0" y="0" />
+							<Anchor point="LEFT" x="0" y="0" />
+							<Anchor point="RIGHT" x="0" y="0" />
+						</Anchors>
+						<Frames>
+							<!-- Toolbar -->
+							<Frame name="TRP3_RegisterAbout_Edit_Template1_Toolbar"
+								inherits="TRP3_TextToolbar">
+								<Anchors>
+									<Anchor point="TOP" x="0" y="-10" />
+									<Anchor point="LEFT" x="0" y="0" />
+									<Anchor point="RIGHT" x="0" y="0" />
+								</Anchors>
+							</Frame>
+
+							<Frame name="TRP3_RegisterAbout_Edit_Template1" inherits="TRP3_TextArea">
+								<Anchors>
+									<Anchor point="TOP" relativePoint="BOTTOM"
+										relativeTo="TRP3_RegisterAbout_Edit_Template1_Toolbar" x="0"
+										y="-5" />
+									<Anchor point="BOTTOM" x="0" y="40" />
+									<Anchor point="LEFT" x="0" y="0" />
+									<Anchor point="RIGHT" x="0" y="0" />
+								</Anchors>
+							</Frame>
+						</Frames>
+					</Frame>
+
+					<!-- Template 2: Flat Structure (Headers + Sections) -->
+					<Frame name="TRP3_RegisterAbout_Edit_Template2">
+						<Anchors>
+							<Anchor point="TOP" x="0" y="0" />
+							<Anchor point="BOTTOM" x="0" y="0" />
+							<Anchor point="LEFT" x="0" y="0" />
+							<Anchor point="RIGHT" x="0" y="0" />
+						</Anchors>
+						<Frames>
+							<!-- Template 2 Edit Interface -->
+							<ScrollFrame name="TRP3_RegisterAbout_Edit_Template2_Scroll"
+								inherits="UIPanelScrollFrameTemplate">
+								<Anchors>
+									<Anchor point="TOPLEFT" x="0" y="-4" />
+									<Anchor point="BOTTOMRIGHT" x="-15" y="40" />
+								</Anchors>
+								<ScrollChild>
+									<Frame name="TRP3_RegisterAbout_Edit_Template2_Content">
+										<Size x="500" y="400" />
+									</Frame>
+								</ScrollChild>
+							</ScrollFrame>
+
+							<!-- Add Buttons at Bottom -->
+							<Button name="TRP3_RegisterAbout_Edit_Template2_AddHeader"
+								inherits="TRP3_CommonButton" text="Add Header">
+								<Size x="100" y="25" />
+								<Anchors>
+									<Anchor point="BOTTOMLEFT" x="10" y="5" />
+								</Anchors>
+							</Button>
+
+							<Button name="TRP3_RegisterAbout_Edit_Template2_AddSection"
+								inherits="TRP3_CommonButton" text="Add Section">
+								<Size x="100" y="25" />
+								<Anchors>
+									<Anchor point="LEFT" relativePoint="RIGHT"
+										relativeTo="TRP3_RegisterAbout_Edit_Template2_AddHeader"
+										x="10" y="0" />
+								</Anchors>
+							</Button>
+						</Frames>
+					</Frame>
+				</Frames>
+			</Frame>
+
+			<Frame name="TRP3_RegisterAbout_AboutPanel">
+				<Anchors>
+					<Anchor point="TOPLEFT" x="15" y="0" />
+					<Anchor point="BOTTOMRIGHT" x="-15" y="0" />
+				</Anchors>
+				<Layers>
+					<Layer level="OVERLAY">
+						<FontString name="TRP3_RegisterAbout_AboutPanel_Empty"
+							inherits="GameFontNormalLarge" justifyH="LEFT" text="[EMPTY]">
+							<Size x="0" y="1" />
+							<Anchors>
+								<Anchor point="CENTER" x="0" y="0" />
+							</Anchors>
+							<Color r="0.95" g="0.95" b="0.95" />
+						</FontString>
+					</Layer>
+				</Layers>
+				<Frames>
+					<ScrollFrame name="TRP3_RegisterAbout_AboutPanel_Scroll"
+						inherits="UIPanelScrollFrameTemplate">
+						<Anchors>
+							<Anchor point="TOPLEFT" y="-10" />
+							<Anchor point="BOTTOMRIGHT" x="-15" y="8" />
+						</Anchors>
+						<ScrollChild>
+							<Frame>
+								<Size x="10" y="10" />
+								<Frames>
+									<SimpleHTML name="TRP3_RegisterAbout_AboutPanel_Template1">
+										<Size x="520" y="5" />
+										<Anchors>
+											<Anchor point="TOPLEFT" x="0" y="0" />
+										</Anchors>
+										<FontString inherits="GameFontNormalSmall" />
+									</SimpleHTML>
+
+									<!-- Template 2 Display Panel -->
+									<Frame name="TRP3_RegisterAbout_AboutPanel_Template2">
+										<Size x="520" y="5" />
+										<Anchors>
+											<Anchor point="TOPLEFT" x="0" y="0" />
+										</Anchors>
+										<Layers>
+											<Layer level="ARTWORK">
+												<FontString
+													name="TRP3_RegisterAbout_AboutPanel_Template2_PlaceholderText"
+													inherits="GameFontNormal">
+													<Anchors>
+														<Anchor point="CENTER" />
+													</Anchors>
+												</FontString>
+											</Layer>
+										</Layers>
+									</Frame>
+								</Frames>
+							</Frame>
+						</ScrollChild>
+
+						<Frames>
+							<Button name="TRP3_RegisterAbout_AboutPanel_EditButton"
+								inherits="TRP3_EditButton">
+								<Anchors>
+									<Anchor point="TOPRIGHT" x="15" y="37" />
+								</Anchors>
+							</Button>
+
+							<Button name="TRP3_RegisterAbout_AboutPanel_MusicButton" inherits="TRP3_MusicButton">
+								<Anchors>
+									<Anchor point="RIGHT" relativePoint="LEFT" x="-6"
+										relativeTo="TRP3_RegisterAbout_AboutPanel_EditButton" />
+								</Anchors>
+							</Button>
+
+							<Button name="TRP3_RegisterAbout_AboutPanel_LikeButton" inherits="TRP3_LikeButton">
+								<Anchors>
+									<Anchor point="RIGHT" relativePoint="LEFT" x="0"
+										relativeTo="TRP3_RegisterAbout_AboutPanel_MusicButton" />
+								</Anchors>
+							</Button>
+
+							<Button name="TRP3_RegisterAbout_AboutPanel_DislikeButton" inherits="TRP3_DislikeButton">
+								<Anchors>
+									<Anchor point="RIGHT" relativePoint="LEFT" x="0"
+										relativeTo="TRP3_RegisterAbout_AboutPanel_LikeButton" />
+								</Anchors>
+							</Button>
+						</Frames>
+					</ScrollFrame>
+				</Frames>
+			</Frame>
+		</Frames>
+	</Frame>
+
+</Ui>

@@ -1,0 +1,185 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.blizzard.com/wow/ui/ https://raw.githubusercontent.com/Meorawr/wow-ui-schema/main/UI.xsd">
+
+	<!--
+	Total RP 3
+	Copyright 2014 Sylvain Cossement (telkostrasz@telkostrasz.be)
+
+	Licensed under the Apache License, Version 2.0 (the "License");
+	you may not use this file except in compliance with the License.
+	You may obtain a copy of the License at
+
+		http://www.apache.org/licenses/LICENSE-2.0
+
+	Unless required by applicable law or agreed to in writing, software
+	distributed under the License is distributed on an "AS IS" BASIS,
+	WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+	See the License for the specific language governing permissions and
+	limitations under the License.
+-->
+
+	<Frame name="TRP3_MainFrame" toplevel="true" parent="UIParent" frameStrata="MEDIUM"
+		enableMouse="true" clampedToScreen="true" hidden="true">
+		<TitleRegion setAllPoints="true" />
+		<Size x="840" y="600" />
+		<Anchors>
+			<Anchor point="CENTER" />
+		</Anchors>
+		<!-- <Scripts>
+			<OnLoad>
+				tinsert(UISpecialFrames, self:GetName());
+			</OnLoad>
+		</Scripts> -->
+		<Frames>
+			<Frame name="TRP3_MainFrameBackdrop" setAllPoints="true">
+				<Layers>
+					<Layer level="BACKGROUND">
+						<Texture name="TRP3_MainFrameBackground"
+							file="Interface\AddOns\totalRP3\Resources\UI\ui-frame-neutral-background"
+							horizTile="true" vertTile="true">
+							<Anchors>
+								<Anchor point="TOPLEFT" x="4" y="-4" />
+								<Anchor point="BOTTOMRIGHT" x="-4" y="4" />
+							</Anchors>
+							<Color r="0.6" g="0.6" b="0.6" />
+						</Texture>
+					</Layer>
+					<Layer level="BORDER" textureSubLevel="-3">
+						<Texture name="TRP3_MainFrameTopWoodBorder"
+							file="Interface\AddOns\totalRP3\Resources\UI\_ui-frame-wooden-border"
+							horizTile="true">
+							<Size y="22" />
+							<Anchors>
+								<Anchor point="TOPLEFT" x="6" y="-4" />
+								<Anchor point="TOPRIGHT" x="-6" y="-4" />
+							</Anchors>
+							<Color r="1" g="0.8" b="0.8" />
+							<TexCoords top="0.444375" bottom="0.93" />
+						</Texture>
+						<Texture name="TRP3_MainFrameBottomWoodBorder"
+							file="Interface\AddOns\totalRP3\Resources\UI\_ui-frame-wooden-border"
+							horizTile="true">
+							<Size y="22" />
+							<Anchors>
+								<Anchor point="BOTTOMLEFT" x="6" y="5" />
+								<Anchor point="BOTTOMRIGHT" x="-6" y="5" />
+							</Anchors>
+							<Color r="1" g="0.8" b="0.8" />
+							<TexCoords top="0.015625" bottom="0.433125" />
+						</Texture>
+					</Layer>
+					<Layer level="BORDER" textureSubLevel="-2">
+						<Texture name="TRP3_MainFrameLeftWoodBorder"
+							file="Interface\AddOns\totalRP3\Resources\UI\!ui-frame-wooden-border"
+							vertTile="true">
+							<Size x="10" />
+							<Anchors>
+								<Anchor point="TOPLEFT" x="4" y="-22" />
+								<Anchor point="BOTTOMLEFT" x="4" y="22" />
+							</Anchors>
+							<Color r="1" g="0.8" b="0.8" />
+							<TexCoords left="0.0" right="0.9" />
+						</Texture>
+						<Texture name="TRP3_MainFrameRightWoodBorder"
+							file="Interface\AddOns\totalRP3\Resources\UI\!ui-frame-wooden-border"
+							vertTile="true">
+							<Size x="10" />
+							<Anchors>
+								<Anchor point="TOPRIGHT" x="-4" y="-22" />
+								<Anchor point="BOTTOMRIGHT" x="-4" y="22" />
+							</Anchors>
+							<Color r="1" g="0.8" b="0.8" />
+							<TexCoords left="0.9" right="0.0" />
+						</Texture>
+					</Layer>
+
+				</Layers>
+			</Frame>
+
+			<!-- RIGHT PART : Place for content. Needs to be defined first as the menu scroll
+			invokes OnSizeChanged. -->
+			<Frame name="TRP3_MainFramePageContainer">
+				<Anchors>
+					<Anchor point="TOPRIGHT" x="-27" y="-20" />
+					<Anchor point="BOTTOMRIGHT" x="-27" y="21" />
+					<Anchor point="LEFT" x="246" y="0" />
+				</Anchors>
+			</Frame>
+
+			<!-- LEFT PART : Menu -->
+			<Frame name="TRP3_MainFrameMenuScroll">
+				<Size x="190" y="0" />
+				<Anchors>
+					<Anchor point="TOPLEFT" x="40" y="-24" />
+					<Anchor point="BOTTOM" y="24" />
+				</Anchors>
+				<Layers>
+					<Layer level="BACKGROUND">
+						<Texture name="TRP3_MainFrameMenuBackground"
+							file="Interface\AddOns\totalRP3\Resources\UI\ui-frame-neutral-background"
+							horizTile="true" vertTile="true">
+							<Color r="0.6" g="0.6" b="0.6" />
+							<Anchors>
+								<Anchor point="TOPLEFT" x="-8" y="8" />
+								<Anchor point="BOTTOMRIGHT" x="8" y="-8" />
+							</Anchors>
+						</Texture>
+					</Layer>
+					<Layer level="BORDER" textureSubLevel="-3">
+						<Texture name="TRP3_MainFrameSidebarWoodBorder"
+							file="Interface\AddOns\totalRP3\Resources\UI\!ui-frame-wooden-border">
+							<Size x="22" />
+							<Anchors>
+								<Anchor point="TOP" y="4" />
+								<Anchor point="LEFT" x="80" />
+								<Anchor point="BOTTOM" y="-4" />
+							</Anchors>
+							<Color r="1" g="0.8" b="0.8" />
+							<TexCoords left="0.9" right="0" />
+						</Texture>
+					</Layer>
+				</Layers>
+				<Frames>
+					<Frame name="TRP3_MainFrameMenuContainer">
+						<Size x="190" y="10" />
+						<Anchors>
+							<Anchor point="TOPLEFT" x="0" y="0" />
+							<Anchor point="TOPRIGHT" x="0" y="0" />
+						</Anchors>
+						<Frames>
+						</Frames>
+					</Frame>
+				</Frames>
+			</Frame>
+
+			<!-- RIGHT PART : STATIC POPUP : blocking access to content behind it -->
+			<Frame name="TRP3_PopupsFrame" frameStrata="DIALOG" enableMouse="true" hidden="true">
+				<Backdrop bgFile="Interface\DialogFrame\UI-DialogBox-Background"
+					edgeFile="Interface\AddOns\totalRP3\Resources\UI\ui-frame-backdrop-edge"
+					tile="true">
+					<EdgeSize>
+						<AbsValue val="16" />
+					</EdgeSize>
+					<TileSize>
+						<AbsValue val="415" />
+					</TileSize>
+					<BackgroundInsets>
+						<AbsInset left="5" right="5" top="5" bottom="5" />
+					</BackgroundInsets>
+				</Backdrop>
+				<Anchors>
+					<Anchor point="TOPLEFT" x="211" y="-18" />
+					<Anchor point="BOTTOMRIGHT" x="-18" y="18" />
+				</Anchors>
+			</Frame>
+
+			<!-- CLOSE MAIN FRAME -->
+			<Button name="TRP3_MainFrameClose" inherits="UIPanelCloseButton">
+				<Anchors>
+					<Anchor point="TOPRIGHT" relativePoint="TOPRIGHT" x="-1" y="-1" />
+				</Anchors>
+			</Button>
+		</Frames>
+	</Frame>
+
+</Ui>

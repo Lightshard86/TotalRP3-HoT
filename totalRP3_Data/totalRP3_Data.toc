@@ -1,0 +1,11 @@
+﻿## Interface: 30300
+## Title: Total RP 3 - Data - Wrath of the Lich King
+## Author: Telkostrasz & Ellypse
+## Notes: Data storage - Backported for WoW 3.3.5
+## URL: http://totalrp3.info
+## Version: 1.0.13
+# HoT: The main addon depends on this data addon.
+## DefaultState: Enabled
+## LoadOnDemand: 0
+## SavedVariables: TRP3_Register
+totalRP3_Data.lua

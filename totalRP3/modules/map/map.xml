@@ -1,0 +1,169 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.blizzard.com/wow/ui/">
+
+	<!--
+		Total RP 3
+		Copyright 2014 Sylvain Cossement (telkostrasz@telkostrasz.be)
+
+		Licensed under the Apache License, Version 2.0 (the "License");
+		you may not use this file except in compliance with the License.
+		You may obtain a copy of the License at
+
+			http://www.apache.org/licenses/LICENSE-2.0
+
+		Unless required by applicable law or agreed to in writing, software
+		distributed under the License is distributed on an "AS IS" BASIS,
+		WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+		See the License for the specific language governing permissions and
+		limitations under the License.
+	-->
+
+	<Button name="TRP3_WorldMapButton" parent="WorldMapButton" inherits="TRP3_SimpleIconButton" frameStrata="HIGH">
+		<Size x="40" y="40"/>
+		<Anchors>
+			<Anchor point="BOTTOMLEFT" x="10" y="10"/>
+		</Anchors>
+		<Scripts>
+			<OnLoad>
+				self.delayTimer = 0;
+				self:RegisterEvent("WORLD_MAP_UPDATE");
+			</OnLoad>
+			<!-- <OnUpdate>
+				if not self.eventRegistered and self.delayTimer then
+					self.delayTimer = self.delayTimer + 1;
+					if self.delayTimer > 30 then Wait ~0.5 seconds (30 frames)
+						self:RegisterEvent("WORLD_MAP_UPDATE");
+						self.eventRegistered = true;
+						self.delayTimer = nil;
+						self:SetScript("OnUpdate", nil);
+					end
+				end
+			</OnUpdate> -->
+			<OnEvent>
+				if event == "WORLD_MAP_UPDATE" then
+					if WorldMapFrame:IsShown() then
+						self:Show();
+					else
+						self:Hide();
+					end
+				end
+			</OnEvent>
+			<OnEnter>
+				-- HoT: The POI frame is optional.
+				if WorldMapPOIFrame then WorldMapPOIFrame.allowBlobTooltip = false; end
+				local WorldMapTooltip = WorldMapTooltip or GameTooltip;
+				WorldMapTooltip:Hide();
+				WorldMapTooltip:SetOwner(self, "ANCHOR_RIGHT",0,0);
+				WorldMapTooltip:AddLine(self.title, 1, 1, 1,true);
+				WorldMapTooltip:AddLine(self.subtitle, 1, 1, 1,true);
+				WorldMapTooltip:Show();
+			</OnEnter>
+			<OnLeave>
+				if WorldMapPOIFrame then WorldMapPOIFrame.allowBlobTooltip = true; end
+				local tooltip = WorldMapTooltip or GameTooltip;
+				tooltip:Hide();
+			</OnLeave>
+		</Scripts>
+	</Button>
+
+	<Frame name="TRP3_WorldMapUnit" inherits="WorldMapRaidUnitTemplate" virtual="true">
+		<!-- <Animations>
+			<AnimationGroup name="$parentBounce" setToFinalAlpha="true">
+				<Alpha change="1" duration="0.2"/>
+				<Scale scaleX="1.5" scaleY="1.5" duration="0.2"/>
+				<Scale scaleX="0.5" scaleY="0.5" duration="0.2" startDelay="0.2"/>
+			</AnimationGroup>
+		</Animations> -->
+	</Frame>
+
+	<Frame name="TRP3_ScanLoaderFrame" parent="WorldMapButton" hidden="true">
+		<Size x="80" y="80"/>
+		<Anchors>
+			<Anchor point="TOPLEFT" x="50" y="-50"/>
+		</Anchors>
+		<Layers>
+			<Layer level="BACKGROUND">
+				<Texture alphaMode="ADD" file="Interface\AddOns\totalRP3\resources\UI\PandarenTrainingLarge_Circular_Fill" alpha="0.5">
+					<Size x="100" y="100"/>
+					<Anchors>
+						<Anchor point="CENTER" x="0" y="0"/>
+					</Anchors>
+				</Texture>
+			</Layer>
+			<Layer level="BORDER">
+				<Texture alphaMode="ADD" file="Interface\AddOns\totalRP3\resources\UI\PandarenTrainingLarge_Circular_Flash" alpha="0.5">
+					<Size x="120" y="120"/>
+					<Anchors>
+						<Anchor point="CENTER" x="0" y="0"/>
+					</Anchors>
+					<Animations>
+						<AnimationGroup name="TRP3_ScanLoaderBackAnimation1">
+							<Rotation name="$parentRotation" degrees="-90"/>
+						</AnimationGroup>
+						<AnimationGroup name="TRP3_ScanLoaderBackAnimationGrow1">
+							<Scale duration="1" scaleX="2.5" scaleY="2.5"/>
+						</AnimationGroup>
+					</Animations>
+				</Texture>
+				<Texture alphaMode="ADD" file="Interface\AddOns\totalRP3\resources\UI\PandarenTrainingLarge_Circular_Flash" alpha="0.5">
+					<Size x="140" y="140"/>
+					<Anchors>
+						<Anchor point="CENTER" x="0" y="0"/>
+					</Anchors>
+					<Animations>
+						<AnimationGroup name="TRP3_ScanLoaderBackAnimation2">
+							<Rotation name="$parentRotation" degrees="90"/>
+						</AnimationGroup>
+						<AnimationGroup name="TRP3_ScanLoaderBackAnimationGrow2" >
+							<Scale duration="1" scaleX="2.5" scaleY="2.5"/>
+						</AnimationGroup>
+					</Animations>
+				</Texture>
+			</Layer>
+			<Layer level="ARTWORK">
+				<Texture alphaMode="BLEND" file="Interface\AddOns\totalRP3\resources\UI\Challenges-Logo">
+					<Size x="50" y="50"/>
+					<Anchors>
+						<Anchor point="CENTER" x="0" y="0"/>
+					</Anchors>
+					<Animations>
+						<AnimationGroup name="TRP3_ScanLoaderAnimation">
+							<Rotation name="$parentRotation" degrees="-360"/>
+						</AnimationGroup>
+					</Animations>
+				</Texture>
+				<Texture alphaMode="BLEND" file="Interface\AddOns\totalRP3\resources\UI\PandarenTrainingLarge_Circular_Frame">
+					<Size x="100" y="100"/>
+					<Anchors>
+						<Anchor point="CENTER" x="0" y="0"/>
+					</Anchors>
+					<Animations>
+						<AnimationGroup name="TRP3_ScanLoaderGlow">
+							<Rotation name="$parentRotation" degrees="-360"/>
+						</AnimationGroup>
+					</Animations>
+				</Texture>
+			</Layer>
+			<Layer level="OVERLAY">
+				<FontString name="TRP3_ScanLoaderFrameScanning" inherits="GameFontNormal" text="Scanning">
+					<Anchors>
+						<Anchor point="BOTTOM" relativePoint="CENTER" x="0" y="-15"/>
+					</Anchors>
+					<Color r="1" g="1" b="1" />
+				</FontString>
+			</Layer>
+		</Layers>
+		<Animations>
+			<AnimationGroup name="TRP3_ScanFadeOut" setToFinalAlpha="true">
+				<Alpha duration="1" change="-1"/>
+			</AnimationGroup>
+			<AnimationGroup name="TRP3_ScanFadeIn" setToFinalAlpha="true">
+				<Alpha duration="0" change="-1"/>
+				<Alpha duration="0.5" change="1"/>
+			</AnimationGroup>
+		</Animations>
+	</Frame>
+
+	<Script file="map_markers.lua"/>
+</Ui>
